@@ -28,6 +28,9 @@ input[type=range]{width:100%;height:34px;accent-color:var(--cafe)}
 .verdict.oui{background:#dcefe0;color:var(--vert)}
 .reponse{margin-top:16px;background:#fff;border:1px dashed var(--mousse);border-radius:14px;padding:12px 14px;font-size:15px}
 .reponse b{display:block;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--mousse);margin-bottom:4px}
+.option{display:flex;gap:12px;align-items:center;margin-top:16px;padding:12px 14px;border-radius:14px;background:#efe2d2;cursor:pointer;font-weight:600}
+.option input{width:24px;height:24px;accent-color:var(--cafe);flex:none}
+.option small{display:block;font-weight:400;color:#7a5c48}
 button{display:block;width:100%;margin-top:18px;border:0;border-radius:14px;padding:15px;font:600 16px/1 inherit;background:var(--cafe);color:#fff}
 button.sec{background:#fff;color:var(--cafe);border:1px solid var(--cafe);margin-top:10px}
 .pied{text-align:center;font-size:12px;color:#9a7f6b;margin-top:18px}
@@ -50,6 +53,8 @@ button.sec{background:#fff;color:var(--cafe);border:1px solid var(--cafe);margin
 
     <input type="range" id="curseur" min="0" max="100" step="1" value="70" aria-label="Taux de caféine">
     <div class="bornes"><span>0 % · à jeun</span><span>100 % · vibre</span></div>
+
+    <label class="option"><input type="checkbox" id="choco"><span>🍫 Option chocolat noir 70 % éclats de gros sel<small>Supplément non négociable, offert par Chaï.</small></span></label>
 
     <div class="verdict" id="verdict"></div>
     <div class="reponse"><b>La réplique de Chaï</b><span id="replique"></span></div>
@@ -83,6 +88,8 @@ function maj(){
   $("#replique").textContent=p[3];
   $("#liquide").style.height=v+"%";
   $("#vapeur").style.opacity=(0.15+v/120).toFixed(2);
+  const choco=$("#choco").checked;
+  if(choco) $("#replique").textContent=p[3]+" Et le chocolat noir 70 % au gros sel est déjà dans ma poche.";
   const ok=v<=SEUIL;
   const ve=$("#verdict");
   ve.className="verdict "+(ok?"oui":"non");
@@ -91,9 +98,11 @@ function maj(){
 }
 function message(){
   const v=+$("#curseur").value;const p=[...PALIERS].reverse().find(x=>v>=x[0]);
-  return `☕ Caféinomètre officiel : ${v} % (${p[1]}). ${v<=SEUIL?"Café autorisé, on y va !":"Café refusé pour l'instant."}\n${location.href}`;
+  const c=$("#choco").checked?" Option chocolat noir 70 % gros sel : OUI 🍫.":"";
+  return `☕ Caféinomètre officiel : ${v} % (${p[1]}). ${v<=SEUIL?"Café autorisé, on y va !":"Café refusé pour l'instant."}${c}\n${location.href}`;
 }
 $("#curseur").addEventListener("input",maj);
+$("#choco").addEventListener("change",maj);
 $("#envoyer").onclick=async()=>{const t=message();if(navigator.share){try{await navigator.share({text:t})}catch(e){}}else{try{await navigator.clipboard.writeText(t);$("#envoyer").textContent="Copié ✓ colle-le à Chaï"}catch(e){}}};
 $("#copier").onclick=async()=>{try{await navigator.clipboard.writeText(message());$("#copier").textContent="Copié ✓"}catch(e){}};
 try{const s=localStorage.getItem("cafeino");if(s!==null)$("#curseur").value=s}catch(e){}
