@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex">
-<title>Caféinomètre officiel</title>
+<title>Caféinomètre de Paolina</title>
 <style>
 :root{--fond:#f6ecdf;--cafe:#3b2418;--creme:#fffaf3;--mousse:#c89b6d;--rouge:#b5452f;--vert:#3f7d4e}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -38,7 +38,7 @@ button.sec{background:#fff;color:var(--cafe);border:1px solid var(--cafe);margin
 </head>
 <body>
 <main>
-  <h1>☕ Caféinomètre officiel</h1>
+  <h1>☕ Caféinomètre de Paolina</h1>
   <p class="sous">Homologué par l'Institut du Café Pris Ensemble.<br>Indique ton taux de caféine actuel, en toute honnêteté.</p>
 
   <div class="carte">
@@ -99,7 +99,7 @@ function maj(){
 function message(){
   const v=+$("#curseur").value;const p=[...PALIERS].reverse().find(x=>v>=x[0]);
   const c=$("#choco").checked?" Option chocolat noir 70 % gros sel : OUI 🍫.":"";
-  return `☕ Caféinomètre officiel : ${v} % (${p[1]}). ${v<=SEUIL?"Café autorisé, on y va !":"Café refusé pour l'instant."}${c}\n${location.href}`;
+  return `☕ Caféinomètre de Paolina : ${v} % (${p[1]}). ${v<=SEUIL?"Café autorisé, on y va !":"Café refusé pour l'instant."}${c}\n${location.href}`;
 }
 $("#curseur").addEventListener("input",maj);
 $("#choco").addEventListener("change",maj);
